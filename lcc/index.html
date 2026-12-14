@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林家聪 · 个人简历</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+html{scroll-behavior:smooth}
+
+:root{
+  --cyan:#00d4ff;
+  --blue:#2f7cff;
+  --text:#e8f2ff;
+  --muted:#93aac8;
+  --line:rgba(0,200,255,.18);
+  --panel:linear-gradient(160deg,rgba(14,32,58,.82),rgba(8,18,36,.76));
+}
+
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  background-color:#050b18;
+  background-image:
+    linear-gradient(155deg,rgba(4,10,22,.94),rgba(8,22,44,.88) 45%,rgba(4,12,26,.95)),
+    linear-gradient(rgba(0,200,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,200,255,.045) 1px,transparent 1px),
+    /* 🔁 背景大图：把下面 url 换成你的图片 */
+    url('https://picsum.photos/seed/techblue/1920/1080');
+  background-size:auto,54px 54px,54px 54px,cover;
+  background-position:center;
+  background-repeat:no-repeat,repeat,repeat,no-repeat;
+  background-attachment:fixed;
+}
+
+/* ============================================================
+   顶部导航
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,16,32,.72);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;padding:0 24px;
+  height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-weight:800;font-size:18px;letter-spacing:.5px;white-space:nowrap;
+}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+.logo em{font-style:normal;font-size:11px;letter-spacing:2px;color:var(--muted)}
+
+.links{display:flex;align-items:center;gap:6px}
+.links a{
+  padding:10px 18px;border-radius:99px;font-size:14.5px;color:#b9cde8;
+  transition:.28s;position:relative;white-space:nowrap;
+}
+.links a:hover{color:#fff;background:rgba(0,200,255,.1)}
+.links a.active{
+  color:#03131f;font-weight:700;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  box-shadow:0 6px 22px rgba(0,180,255,.45);
+}
+
+.burger{display:none;flex-direction:column;gap:5px;padding:11px;border-radius:12px;border:1px solid var(--line)}
+.burger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+
+/* ============================================================
+   页面容器 & 通用组件
+   ============================================================ */
+.container{max-width:1240px;margin:0 auto;padding:30px 24px 70px}
+
+.page{display:none}
+.page.active{display:block;animation:pageIn .45s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.page-head{text-align:center;margin-bottom:32px}
+.page-head h2{
+  font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:1px;margin:12px 0 10px;
+  background:linear-gradient(120deg,#fff,#7fd8ff 45%,#2f7cff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.page-head p{color:var(--muted);font-size:15px}
+
+.tag{
+  display:inline-block;padding:5px 16px;border-radius:99px;font-size:12px;letter-spacing:2px;
+  color:var(--cyan);background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.3);
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 16px 46px rgba(0,0,0,.38);
+}
+.card-title{
+  font-size:19px;font-weight:700;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.card-title::before{
+  content:'';width:5px;height:20px;border-radius:3px;
+  background:linear-gradient(180deg,var(--cyan),var(--blue));
+  box-shadow:0 0 12px rgba(0,200,255,.6);
+}
+
+/* ============================================================
+   轮播图
+   ============================================================ */
+.carousel{
+  position:relative;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(0,200,255,.25);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(0,200,255,.06) inset;
+  aspect-ratio:16/9;
+  background:#061020;
+}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;transform:scale(1.02)}
+.slide.active{opacity:1;transform:scale(1);transition:opacity .9s ease,transform 6s linear}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide-cap{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:clamp(18px,4vw,42px);
+  background:linear-gradient(transparent,rgba(3,9,20,.92));
+}
+.slide-cap h3{font-size:clamp(20px,3vw,34px);font-weight:800;margin:10px 0 8px;text-shadow:0 4px 20px rgba(0,0,0,.7)}
+.slide-cap p{font-size:clamp(13px,1.5vw,16px);color:#bdd6f2}
+
+.nav-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(6,20,40,.6);border:1px solid rgba(0,200,255,.35);
+  color:#bff0ff;font-size:22px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  transition:.3s;backdrop-filter:blur(6px);z-index:5;
+}
+.nav-arrow:hover{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#03131f;box-shadow:0 0 22px rgba(0,200,255,.6)}
+.nav-arrow.prev{left:16px}
+.nav-arrow.next{right:16px}
+
+.dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5}
+.dot{
+  width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);
+  transition:.3s;cursor:pointer;
+}
+.dot.active{width:28px;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 12px rgba(0,200,255,.8)}
+
+/* ============================================================
+   首页：个人信息
+   ============================================================ */
+.info-grid{display:grid;grid-template-columns:320px 1fr;gap:22px;margin-top:26px}
+
+.profile{text-align:center;display:flex;flex-direction:column;align-items:center}
+.avatar-wrap{
+  width:130px;height:130px;border-radius:50%;padding:4px;margin-bottom:16px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  box-shadow:0 0 34px rgba(0,180,255,.5);
+}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.name{font-size:24px;font-weight:800;letter-spacing:3px}
+.role{color:var(--cyan);font-size:14px;margin-top:6px;letter-spacing:1px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chips span{
+  font-size:12.5px;padding:5px 13px;border-radius:99px;
+  background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.25);color:#9fe4ff;
+}
+.contact-mini{display:flex;flex-direction:column;gap:9px;width:100%;margin-top:8px}
+.contact-mini a,.contact-mini span{
+  font-size:13.5px;color:#b9cde8;padding:10px 14px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(0,200,255,.12);
+  transition:.3s;text-align:left;
+}
+.contact-mini a:hover{background:rgba(0,200,255,.12);color:#fff;border-color:rgba(0,200,255,.45)}
+
+.bio-text{color:#c3d6ee;font-size:14.5px;line-height:1.95;text-indent:2em}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.fact{
+  background:rgba(255,255,255,.04);border:1px solid rgba(0,200,255,.14);
+  border-radius:14px;padding:12px 15px;transition:.3s;
+}
+.fact:hover{border-color:rgba(0,200,255,.45);background:rgba(0,200,255,.08);transform:translateY(-2px)}
+.fact span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.fact b{font-size:14.5px;font-weight:600;color:#eaf4ff}
+
+.skill{margin-bottom:15px}
+.skill-top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:7px;color:#cfe2f8}
+.skill-top i{font-style:normal;color:var(--cyan)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  box-shadow:0 0 14px rgba(0,212,255,.6);
+  animation:grow 1.4s ease both;
+}
+@keyframes grow{from{width:0 !important}}
+
+/* ============================================================
+   滚动图片条（跑马灯）
+   ============================================================ */
+.strip{margin-top:44px}
+.strip-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.strip-head h3{
+  font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;
+}
+.strip-head h3::before{
+  content:'';width:5px;height:19px;border-radius:3px;
+  background:linear-gradient(180deg,var(--cyan),var(--blue));
+  box-shadow:0 0 12px rgba(0,200,255,.6);
+}
+.strip-head span{font-size:11px;letter-spacing:3px;color:var(--muted)}
+
+.marquee{
+  overflow:hidden;padding:4px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+.marquee-track{display:flex;gap:16px;width:max-content;animation:marquee 46s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+.marquee-item{
+  flex:0 0 auto;width:clamp(165px,25vw,280px);aspect-ratio:16/10;
+  border-radius:14px;overflow:hidden;position:relative;
+  border:1px solid rgba(0,200,255,.22);
+  box-shadow:0 10px 28px rgba(0,0,0,.4);
+  transition:.4s;
+}
+.marquee-item:hover{border-color:rgba(0,200,255,.7);box-shadow:0 14px 36px rgba(0,180,255,.35);transform:translateY(-4px)}
+.marquee-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.marquee-item:hover img{transform:scale(1.1)}
+.marquee-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(0,20,40,.65));
+  pointer-events:none;
+}
+
+/* ============================================================
+   简历纸
+   ============================================================ */
+.paper{
+  max-width:1000px;margin:0 auto;
+  background:linear-gradient(180deg,#ffffff,#eef5ff);
+  color:#0b1b33;
+  border-radius:22px;
+  padding:clamp(22px,4vw,52px);
+  box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 0 1px rgba(0,200,255,.18);
+  border-top:5px solid var(--cyan);
+}
+.paper-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:22px;
+  flex-wrap:wrap;padding-bottom:22px;border-bottom:2px solid #dbe8ff;
+}
+.paper-head h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:5px;color:#0b1b33}
+.paper-sub{margin-top:8px;color:#2f7cff;font-size:15px;font-weight:600;letter-spacing:.5px}
+.paper-contact{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#41587a}
+.paper-contact span{white-space:nowrap}
+
+.sec{margin-top:30px}
+.sec-title{
+  display:flex;align-items:center;gap:10px;
+  font-size:17px;font-weight:800;color:#12408a;
+  padding-bottom:9px;margin-bottom:18px;border-bottom:2px dashed #d8e6ff;
+}
+.sec-title::before{
+  content:'';width:6px;height:19px;border-radius:3px;
+  background:linear-gradient(180deg,var(--blue),var(--cyan));
+}
+
+.intent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.intent-item{
+  background:#f1f7ff;border:1px solid #dbe8ff;border-radius:12px;padding:11px 15px;
+}
+.intent-item span{display:block;font-size:12px;color:#6b83a6;margin-bottom:4px}
+.intent-item b{font-size:14px;color:#0b1b33}
+
+.entry{position:relative;padding-left:22px;padding-bottom:24px;border-left:2px solid #d8e6ff}
+.entry:last-child{padding-bottom:2px;border-left-color:transparent}
+.entry::before{
+  content:'';position:absolute;left:-8px;top:3px;width:13px;height:13px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  box-shadow:0 0 0 4px rgba(47,124,255,.14);
+}
+.entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.entry-head b{font-size:15.5px;color:#0b1b33}
+.entry-head span{font-size:13px;color:#6b83a6;white-space:nowrap}
+.entry-role{margin:5px 0 9px;font-size:13.5px;color:#2f7cff;font-weight:600}
+.paper ul{list-style:disc;padding-left:20px;color:#3a4d6b;font-size:14px;line-height:1.95}
+.paper ul li::marker{color:#2f7cff}
+
+.paper .bar{background:#e2ecff;height:7px}
+.paper .skill-top{color:#33415c}
+
+/* ============================================================
+   风采展示
+   ============================================================ */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.shot{
+  border-radius:16px;overflow:hidden;background:#0a1626;
+  border:1px solid rgba(0,200,255,.2);
+  box-shadow:0 12px 32px rgba(0,0,0,.4);
+  transition:.4s;
+}
+.shot:hover{transform:translateY(-6px);border-color:rgba(0,200,255,.7);box-shadow:0 20px 44px rgba(0,180,255,.3)}
+.shot img{width:100%;height:190px;object-fit:cover;transition:transform .7s}
+.shot:hover img{transform:scale(1.09)}
+.shot figcaption{
+  padding:12px 15px;font-size:13.5px;color:#b9cde8;
+  background:linear-gradient(90deg,rgba(8,18,36,.95),rgba(12,28,52,.95));
+  border-top:1px solid rgba(0,200,255,.14);
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+}
+.shot figcaption em{font-style:normal;font-size:11px;color:var(--cyan);letter-spacing:1px}
+
+/* ============================================================
+   雇主注册
+   ============================================================ */
+.reg-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:22px;align-items:start}
+.hint{font-size:13.5px;color:var(--muted);margin-bottom:20px;line-height:1.7}
+
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13px;color:#9fe4ff;margin-bottom:7px;letter-spacing:.5px}
+.field input,.field textarea{
+  width:100%;padding:13px 16px;border-radius:12px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(0,200,255,.2);
+  color:var(--text);font-size:14px;font-family:inherit;
+  transition:.3s;outline:none;resize:vertical;
+}
+.field input::placeholder,.field textarea::placeholder{color:#5d7characters}
+.field input::placeholder,.field textarea::placeholder{color:#5d759b}
+.field input:focus,.field textarea:focus{
+  border-color:var(--cyan);background:rgba(0,200,255,.08);
+  box-shadow:0 0 0 4px rgba(0,200,255,.12);
+}
+
+.btn-primary{
+  width:100%;padding:15px;border-radius:14px;
+  font-size:15.5px;font-weight:800;letter-spacing:2px;color:#03131f;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  box-shadow:0 12px 34px rgba(0,180,255,.45);
+  transition:.3s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(0,200,255,.6)}
+.btn-primary:active{transform:translateY(0)}
+
+/* 名片 */
+.namecard{
+  background:linear-gradient(150deg,rgba(0,110,255,.28),rgba(0,212,255,.1));
+  border:1px solid rgba(0,212,255,.4);
+  position:relative;overflow:hidden;
+}
+.namecard::before{
+  content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,.35),transparent 70%);
+}
+.nc-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.nc-avatar{
+  width:54px;height:54px;border-radius:16px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:18px;color:#03131f;
+  box-shadow:0 8px 24px rgba(0,180,255,.5);
+}
+.nc-top h4{font-size:17px;font-weight:700}
+.nc-top p{font-size:12.5px;color:#9fe4ff;margin-top:3px}
+.nc-divider{height:1px;background:rgba(0,212,255,.28);margin:18px 0}
+.nc-rows{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.nc-rows div{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;align-items:flex-start}
+.nc-rows span{color:var(--muted);flex:0 0 auto}
+.nc-rows b{color:#eaf4ff;font-weight:600;text-align:right;word-break:break-all}
+
+/* ============================================================
+   专长爱好
+   ============================================================ */
+.hobby-top{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
+.video-card{padding:14px;overflow:hidden}
+.video-card video{
+  width:100%;border-radius:16px;background:#000;display:block;
+  aspect-ratio:16/9;object-fit:cover;
+  border:1px solid rgba(0,200,255,.25);
+}
+.video-cap{
+  margin-top:14px;padding:0 6px 8px;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+  font-size:14px;color:#cfe2f8;
+}
+.video-cap em{font-style:normal;font-size:12px;color:var(--cyan);letter-spacing:1px}
+
+.hobby-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hobby-tags span{
+  font-size:13px;padding:8px 16px;border-radius:99px;
+  background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.28);color:#9fe4ff;
+  transition:.3s;
+}
+.hobby-tags span:hover{background:rgba(0,200,255,.25);color:#fff;transform:translateY(-2px)}
+
+.hobby-list{display:flex;flex-direction:column;gap:13px;margin-top:16px}
+.hobby-list div{
+  display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#c3d6ee;line-height:1.7;
+}
+.hobby-list div::before{
+  content:'';width:8px;height:8px;border-radius:50%;margin-top:8px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  box-shadow:0 0 10px rgba(0,212,255,.7);
+}
+
+/* ============================================================
+   Toast 提示
+   ============================================================ */
+.toast{
+  position:fixed;left:50%;bottom:38px;transform:translate(-50%,22px);
+  padding:15px 30px;border-radius:99px;font-weight:800;font-size:14.5px;letter-spacing:1px;
+  color:#03131f;background:linear-gradient(135deg,var(--blue),var(--cyan));
+  box-shadow:0 16px 46px rgba(0,180,255,.5);
+  opacity:0;transition:.38s;z-index:999;white-space:nowrap;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   页脚
+   ============================================================ */
+.footer{
+  border-top:1px solid var(--line);
+  background:rgba(4,12,26,.6);
+  backdrop-filter:blur(10px);
+  padding:26px 24px;
+}
+.footer-inner{
+  max-width:1240px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  font-size:13px;color:var(--muted);
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media(max-width:900px){
+  .info-grid{grid-template-columns:1fr}
+  .reg-grid{grid-template-columns:1fr}
+  .hobby-top{grid-template-columns:1fr}
+}
+
+@media(max-width:820px){
+  .burger{display:flex}
+  .links{
+    position:absolute;top:70px;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:4px;
+    padding:10px 16px 18px;display:none;
+    background:rgba(6,16,32,.97);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 22px 44px rgba(0,0,0,.55);
+  }
+  .links.open{display:flex}
+  .links a{padding:13px 16px;border-radius:12px;text-align:center}
+  .carousel{aspect-ratio:16/10}
+  .nav-arrow{width:38px;height:38px;font-size:18px}
+  .nav-arrow.prev{left:10px}
+  .nav-arrow.next{right:10px}
+}
+
+@media(max-width:600px){
+  .container{padding:20px 15px 50px}
+  .nav-inner{padding:0 15px;height:62px}
+  .logo{font-size:16px}
+  .logo em{display:none}
+  .card{padding:19px;border-radius:18px}
+  .carousel{aspect-ratio:16/11;border-radius:18px}
+  .slide-cap{padding:16px 18px}
+  .dots{bottom:12px}
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .shot img{height:130px}
+  .paper{padding:20px 16px;border-radius:16px}
+  .paper-head{flex-direction:column;align-items:flex-start}
+  .entry{padding-left:16px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .toast{bottom:22px;font-size:13px;padding:13px 22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 顶部导航 ==================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#home">
+      <span class="logo-dot"></span>林家聪<span style="color:var(--cyan)">·</span><em>RESUME</em>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#home"     data-page="home">首页简介</a>
+      <a href="#resume"   data-page="resume">简历表格</a>
+      <a href="#showcase" data-page="showcase">风采展示</a>
+      <a href="#employer" data-page="employer">雇主注册</a>
+      <a href="#hobby"    data-page="hobby">专长爱好</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ========================================================
+     页面 1 · 首页简介
+     ======================================================== -->
+<section id="home" class="page active">
+  <div class="container">
+
+    <!-- 轮播图（横屏 16:9）🔁 替换 img 的 src -->
+    <div class="carousel" id="carousel">
+      <div class="slide active">
+        <img src="zhaopian/22.jpg" alt="轮播图 1">
+        <div class="slide-cap">
+          <span class="tag">WELCOME</span>
+          <h3>你好，我是林家聪</h3>
+          <p>2 年在校学习经验 · 专注交互体验学校风范呈现</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="zhaopian/6.jpg" alt="轮播图 2">
+        <div class="slide-cap">
+          <span class="tag">DESIGN</span>
+          <h3>用代码搭建有温度的产品</h3>
+          <p>从需求分析到上线交付，全程参与 · 追求细节与性能</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="zhaopian/1.jpg" alt="轮播图 3">
+        <div class="slide-cap">
+          <span class="tag">AERIAL</span>
+          <h3>镜头下的天空视角</h3>
+          <p>航拍摄影爱好者 · 记录城市与自然的光影变化</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="zhaopian/1.png" alt="轮播图 4">
+        <div class="slide-cap">
+          <span class="tag">CONTACT</span>
+          <h3>期待与你的下一次合作</h3>
+          <p>欢迎 HR 前往「雇主注册」页面递交名片</p>
+        </div>
+      </div>
+      <button class="nav-arrow prev" aria-label="上一张">‹</button>
+      <button class="nav-arrow next" aria-label="下一张">›</button>
+      <div class="dots"></div>
+    </div>
+
+    <!-- 个人介绍 -->
+    <div class="info-grid">
+
+      <!-- 左侧：头像 + 名片 -->
+      <aside class="card profile">
+        <div class="avatar-wrap">
+          <!-- 🔁 替换头像 -->
+          <img class="avatar" src="https://i.pravatar.cc/300?img=12" alt="头像">
+        </div>
+        <h3 class="name">林家聪</h3>
+        <p class="role">网络工程师 / 航拍爱好者</p>
+
+        <div class="chips">
+          <span>#网络搭建</span><span>#防火墙防御</span><span>#运维</span>
+          <span>#航拍摄影</span><span>#UI设计</span>
+        </div>
+
+        <div class="contact-mini">
+          <!-- 🔁 替换联系方式 -->
+          <a href="tel:13800138000">📱 178-2055-0236</a>
+          <a href="mailto:2405256576@qq.com">✉️ 2405256576@qq.com</a>
+          <span>📍 现居 · 广东深圳</span>
+        </div>
+      </aside>
+
+      <!-- 右侧：简介 + 基本信息 + 技能 -->
+      <div class="card bio">
+        <h3 class="card-title">个人简介</h3>
+        <p class="bio-text">
+          我是一名未来拥有 3 年经验的网络工程师，擅长把业务需求转化为稳定、可靠的网络架构方案。
+熟悉路由交换、防火墙、VPN 等网络设备配置，对网络规划、故障排查、安全策略与运维优化有丰富实践。工作之余喜欢航拍与摄影，
+          用镜头记录天空与城市，也让我在审美与细节上保持敏感 —— 这份敏感同样体现在我的代码里。
+        </p>
+
+        <div class="facts">
+          <div class="fact"><span>姓　名</span><b>林家聪</b></div>
+          <div class="fact"><span>出生年月</span><b>2004.11</b></div>
+          <div class="fact"><span>学　历</span><b>大专 · 计算机网络技术</b></div>
+          <div class="fact"><span>工作年限</span><b>1 年</b></div>
+          <div class="fact"><span>现居城市</span><b>广东 · 深圳</b></div>
+          <div class="fact"><span>求职状态</span><b>在职 · 看机会</b></div>
+        </div>
+
+        <h3 class="card-title" style="margin-top:22px">核心能力</h3>
+        <div class="skills">
+          <div class="skill">
+            <div class="skill-top"><span>网络设备配置调试</span><i>95%</i></div>
+            <div class="bar"><i style="width:95%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>网络规划与方案设计</span><i>88%</i></div>
+            <div class="bar"><i style="width:88%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>网络故障排查</span><i>80%</i></div>
+            <div class="bar"><i style="width:80%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>航拍摄影 / 摄影后期</span><i>85%</i></div>
+            <div class="bar"><i style="width:85%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 滚动图片条 -->
+    <div class="strip">
+      <div class="strip-head">
+        <h3>生活 & 作品掠影</h3>
+        <span>SLIDING GALLERY</span>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <!-- 🔁 替换图片 -->
+          <div class="marquee-item"><img src="fengjing/1.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/2.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/3.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/4.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/5.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/6.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/7.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/8.jpg" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================
+     页面 2 · 简历表格
+     ======================================================== -->
+<section id="resume" class="page">
+  <div class="container">
+
+    <div class="page-head">
+      <span class="tag">RESUME</span>
+      <h2>简历表格</h2>
+      <p>纸质感简历 · 可直接打印 · 可一键投递</p>
+    </div>
+
+    <div class="paper">
+
+      <!-- 简历抬头 -->
+      <div class="paper-head">
+        <div>
+          <h1>林家聪</h1>
+          <p class="paper-sub">网络工程师 · 3 年经验 · 深圳</p>
+        </div>
+        <div class="paper-contact">
+          <!-- 🔁 替换联系方式 -->
+          <span>📱 178-2055-0236</span>
+          <span>✉️ 2405256576@qq.com</span>
+          <span>📍 广东 · 深圳</span>
+          <span>🔗 linjiacong.com</span>
+        </div>
+      </div>
+
+      <!-- 求职意向 -->
+      <div class="sec">
+        <h3 class="sec-title">求职意向</h3>
+        <div class="intent-grid">
+          <div class="intent-item"><span>期望岗位</span><b>网络工程师</b></div>
+          <div class="intent-item"><span>期望城市</span><b>深圳 / 广州</b></div>
+          <div class="intent-item"><span>期望薪资</span><b>20K – 28K</b></div>
+          <div class="intent-item"><span>到岗时间</span><b>一个月内</b></div>
+          <div class="intent-item"><span>工作性质</span><b>全职</b></div>
+          <div class="intent-item"><span>行业方向</span><b>互联网 / 网络安全</b></div>
+        </div>
+      </div>
+
+      <!-- 教育背景 -->
+      <div class="sec">
+        <h3 class="sec-title">教育背景</h3>
+        <div class="entry">
+          <div class="entry-head">
+            <b>广东工贸职业技术学院 · 计算机网络技术</b>
+            <span>2025.09 – 2028.06</span>
+          </div>
+          <p class="entry-role">大专</p>
+          <ul>
+            <li>主修课程：数据结构、计算机网络、操作系统、软件工程、防火墙</li>
+            <li>连续两年获校级一等奖学金，（专业前 3% 综测前 1%）</li>
+            <li>担任班级团支书，青协秘书长 组织 2 场技术分享活动</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 工作经验 -->
+      <div class="sec">
+        <h3 class="sec-title">工作经验</h3>
+
+        <div class="entry">
+          <div class="entry-head">
+            <b>林星科技（深圳）有限公司</b>
+            <span>2024.05 – 2025.8</span>
+          </div>
+          <p class="entry-role">网络工程师</p>
+          <ul>
+            <li>负责企业网络搭建，服务企业客户 200+</li>
+<li>主导网络拓扑规划，规范地址与策略，沉淀标准配置文档，网络运维效率提升约 40%</li>
+<li>完成网络性能优化专项，优化转发策略，降低访问延迟，网络可用性达到99.5%+</li>
+<li>带教2名新人，制定设备配置规范、网络变更与故障排查流程</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <b>广东工贸职业技术学院</b>
+            <span>2025.09 – 至今</span>
+          </div>
+          <p class="entry-role">在校生</p>
+          <ul>
+          <li>参与校园局域网实训搭建，完成多组网络项目实操练习</li>
+<li>练习网络拓扑、IP与VLAN规划，积累路由、ACL、NAT配置文档</li>
+<li>参与网络调优与连通性排障实训，排查链路、策略等常见故障</li>
+<li>协助同学完成实验，分享设备配置思路，整理排障流程笔记</li>
+
+          </ul>
+        </div>
+      </div>
+
+      <!-- 项目经验 -->
+      <div class="sec">
+        <h3 class="sec-title">项目经验</h3>
+
+        <div class="entry">
+          <div class="entry-head">
+            <b>校园局域网规划实训项目</b>
+<span>2025.12 - 2026.2</span>
+</div>
+<p class="entry-role">网络实训负责人 · 交换机 + 路由器 + 防火墙</p>
+<ul>
+<li>负责整体网络拓扑规划与设备配置，实现园区VLAN划分、路由互通、访问控制部署</li>
+<li>通过合理地址规划与策略优化，解决多网段互通卡顿问题，保障网络稳定连通</li>
+          </ul>
+			 </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <b>航拍素材管理与协作平台</b>
+            <span>2026.05 – 2026.09</span>
+          </div>
+          <p class="entry-role">独立开发者</p>
+          <ul>
+            <li>面向摄影爱好者的素材管理工具，支持地图打点、批量水印与云端同步</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 专业技能 -->
+      <div class="sec">
+        <h3 class="sec-title">专业技能</h3>
+        <div class="skill">
+          <div class="skill-top"><span>网络
+			  框架</span><i>95%</i></div>
+          <div class="bar"><i style="width:95%"></i></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>网络布线搭建</span><i>88%</i></div>
+          <div class="bar"><i style="width:88%"></i></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>网络安全领域</span><i>75%</i></div>
+          <div class="bar"><i style="width:75%"></i></div>
+        </div>
+        <div class="skill" style="margin-bottom:0">
+          <div class="skill-top"><span>摄影后期 / 视觉设计</span><i>85%</i></div>
+          <div class="bar"><i style="width:85%"></i></div>
+        </div>
+      </div>
+
+      <!-- 荣誉证书 -->
+      <div class="sec">
+        <h3 class="sec-title">荣誉证书</h3>
+        <ul>
+          <li>2025 年度公司「最佳技术贡献奖」</li>
+          <li>软件设计师（软考中级）证书</li>
+          <li>华为欧拉ia证书</li>
+          <li>全国计算机一级证书</li>
+		<li>全国英语四级证书</li>
+        </ul>
+      </div>
+
+      <!-- 自我评价 -->
+      <div class="sec">
+        <h3 class="sec-title">自我评价</h3>
+        <ul>
+          <li>对代码质量有要求，习惯写文档与沉淀复用，而不是一次性交付</li>
+          <li>沟通顺畅，能与产品、设计、搭建高效协作，推进项目落地</li>
+          <li>学习能力强，对新技术保持敏感，乐于把新工具带入实际项目</li>
+          <li>摄影与航拍爱好让我在视觉细节与用户体验上更敏锐</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 滚动图片条 -->
+    <div class="strip">
+      <div class="strip-head">
+        <h3>作品集预览</h3>
+        <span>PORTFOLIO SLIDER</span>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-item"><img src="zhaopian/1.jpeg" alt=""></div>
+          <div class="marquee-item"><img src="zhaopian/2.jpeg" alt=""></div>
+          <div class="marquee-item"><img src="zhaopian/3.png" alt=""></div>
+          <div class="marquee-item"><img src="zhaopian/4.jpeg" alt=""></div>
+          <div class="marquee-item"><img src="zhaopian/5.jpeg" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================
+     页面 3 · 风采展示
+     ======================================================== -->
+<section id="showcase" class="page">
+  <div class="container">
+
+    <div class="page-head">
+      <span class="tag">GALLERY</span>
+      <h2>风采展示</h2>
+      <p>摄影作品与生活碎片 · 每一张都有它的故事</p>
+    </div>
+
+    <!-- 摄影作品 -->
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="card-title">摄影作品</h3>
+      <div class="gallery">
+        <!-- 🔁 替换图片与下方文字 -->
+        <figure class="shot">
+          <img src="fengjing/12.jpg" alt="">
+          <figcaption>傍晚的海 <em>深圳湾</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/6.jpg" alt="">
+          <figcaption>城市天际线 <em>黄昏</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/31.jpg" alt="">
+          <figcaption>雨后的街道 <em>街拍</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/19.jpg" alt="">
+          <figcaption>山间小路 <em>旅行</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/29.jpg" alt="">
+          <figcaption>夜色霓虹 <em>夜景</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/32.jpg" alt="">
+          <figcaption>光与影 <em>静物</em></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 生活碎片 -->
+    <div class="card">
+      <h3 class="card-title">生活碎片</h3>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="fengjing/14.jpg" alt="">
+          <figcaption>周末的咖啡时间 <em>日常</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/13.jpg" alt="">
+          <figcaption>和朋友露营 <em>户外</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/21.jpg" alt="">
+          <figcaption>健身时刻 <em>运动</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://picsum.photos/seed/l4/700/500" alt="">
+          <figcaption>深夜的城市 <em>夜晚</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/20.jpg" alt="">
+          <figcaption>海边的落日 <em>旅行</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/35.jpg" alt="">
+          <figcaption>一杯热茶 <em>慢生活</em></figcaption>
+        </figure>
+		  <figure class="shot">
+          <img src="fengjing/22.jpg" alt="">
+          <figcaption>航拍碎片 <em>天空</em></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 滚动图片条 -->
+    <div class="strip">
+      <div class="strip-head">
+        <h3>更多精彩瞬间</h3>
+        <span>MORE MOMENTS</span>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-item"><img src="fengjing/15.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/16.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/17.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/18.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/23.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/25.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/33.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/30.jpg" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================
+     页面 4 · 雇主注册
+     ======================================================== -->
+<section id="employer" class="page">
+  <div class="container">
+
+    <div class="page-head">
+      <span class="tag">FOR EMPLOYER</span>
+      <h2>雇主注册</h2>
+      <p>HR 填写信息后自动生成名片 · 我会第一时间联系你</p>
+    </div>
+
+    <div class="reg-grid">
+
+      <!-- 表单 -->
+      <form class="card" id="regForm">
+        <h3 class="card-title">雇主信息登记</h3>
+        <p class="hint">
+          请填写真实信息，所有资料仅用于招聘沟通，不会对外公开。
+          提交后你将获得一张专属名片预览，可截图保存或直接发给我。
+        </p>
+
+        <div class="field">
+          <label>公司名称 *</label>
+          <input type="text" name="company" placeholder="请输入公司名称" required>
+        </div>
+        <div class="field">
+          <label>HR 姓名 *</label>
+          <input type="text" name="hr" placeholder="您的称呼，如：李女士" required>
+        </div>
+        <div class="field">
+          <label>职位</label>
+          <input type="text" name="title" placeholder="如：招聘经理 / 技术 HRBP">
+        </div>
+        <div class="field">
+          <label>手机号 *</label>
+          <input type="tel" name="phone" placeholder="便于电话联系" required>
+        </div>
+        <div class="field">
+          <label>邮箱</label>
+          <input type="email" name="email" placeholder="name@company.com">
+        </div>
+        <div class="field">
+          <label>意向岗位</label>
+          <input type="text" name="job" placeholder="如：前端开发工程师">
+        </div>
+        <div class="field">
+          <label>备注</label>
+          <textarea name="note" rows="3" placeholder="薪资范围 / 办公地点 / 岗位亮点 / 其他说明"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">递 交 名 片</button>
+      </form>
+
+      <!-- 名片预览 -->
+      <aside class="card namecard">
+        <h3 class="card-title" style="color:#fff">我的名片</h3>
+        <div class="nc-top">
+          <div class="nc-avatar" id="ncAvatar">HR</div>
+          <div>
+            <h4 id="ncName">HR 姓名</h4>
+            <p id="ncTitle">职位</p>
+          </div>
+        </div>
+        <div class="nc-divider"></div>
+        <div class="nc-rows">
+          <div><span>公司</span><b id="ncCompany">—</b></div>
+          <div><span>手机</span><b id="ncPhone">—</b></div>
+          <div><span>邮箱</span><b id="ncEmail">—</b></div>
+          <div><span>意向岗位</span><b id="ncJob">—</b></div>
+          <div><span>备注</span><b id="ncNote">—</b></div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- 滚动图片条 -->
+    <div class="strip">
+      <div class="strip-head">
+        <h3>工作环境 & 团队瞬间</h3>
+        <span>TEAM &amp; OFFICE</span>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-item"><img src="https://picsum.photos/seed/e1/600/380" alt=""></div>
+          <div class="marquee-item"><img src="https://picsum.photos/seed/e2/600/380" alt=""></div>
+          <div class="marquee-item"><img src="https://picsum.photos/seed/e3/600/380" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================
+     页面 5 · 专长爱好
+     ======================================================== -->
+<section id="hobby" class="page">
+  <div class="container">
+
+    <div class="page-head">
+      <span class="tag">HOBBY &amp; SKILL</span>
+      <h2>专长爱好</h2>
+      <p>航拍摄影 · 天空视角 · 日常生活记录</p>
+    </div>
+
+    <!-- 航拍视频 + 说明 -->
+    <div class="hobby-top">
+
+      <div class="card video-card">
+        <!-- 🔁 把 source 的 src 换成你的视频，poster 换成封面图 -->
+        <video controls poster="fengjing/29.jpg">
+          <source src="fengjing/1.mp4" type="video/mp4">
+          你的浏览器不支持视频播放，请更换浏览器或替换视频文件。
+        </video>
+        <div class="video-cap">
+          <span>航拍视频 · 城市夜景</span>
+          <em>4K / 60FPS</em>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">天空视角</h3>
+        <p class="bio-text" style="text-indent:0;margin-bottom:6px">
+          用无人机记录城市与自然的光影变化，是我工作之外最重要的放松方式。
+          从空中看世界，很多平时习以为常的细节都会变得不一样 —— 也让我学会换个角度思考问题。
+        </p>
+
+        <div class="hobby-tags">
+          <span>🚁 航拍摄影</span>
+          <span>📷 风光摄影</span>
+          <span>🎬 视频剪辑</span>
+          <span>🎨 Lightroom 后期</span>
+          <span>🎵 音乐</span>
+          <span>🚴 骑行</span>
+        </div>
+
+        <div class="hobby-list">
+          <div>累计飞行航拍 200+ 小时，拍摄素材 1TB+</div>
+          <div>掌握构图、运镜与调色基础，可独立完成成片</div>
+          <div>热爱骑行与户外，保持规律运动与充沛精力</div>
+          <div>喜欢用影像记录生活，定期整理成影集</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 航拍作品 -->
+    <div class="card" style="margin-top:22px">
+      <h3 class="card-title">航拍作品</h3>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="fengjing/30.jpg" alt="">
+          <figcaption>海岸线的晨光 <em>航拍</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/9.jpg" alt="">
+          <figcaption>校园全景 <em>俯拍</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/26.jpg" alt="">
+          <figcaption>云海之上 <em>航拍</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://picsum.photos/seed/a4/700/500" alt="">
+          <figcaption>湖泊倒影 <em>航拍</em></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 日常生活 -->
+    <div class="card" style="margin-top:22px">
+      <h3 class="card-title">日常生活展示</h3>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="fengjing/39.jpg" alt="">
+          <figcaption>旅行的清晨 <em>日常</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/40.jpg" alt="">
+          <figcaption>学习的时刻 <em>生活</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/37.jpg" alt="">
+          <figcaption>和朋友看展 <em>周末</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="fengjing/38.jpg" alt="">
+          <figcaption>健身锻炼 <em>运动</em></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 滚动图片条 -->
+    <div class="strip">
+      <div class="strip-head">
+        <h3>天空 &amp; 生活相册</h3>
+        <span>SKY &amp; LIFE</span>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-item"><img src="fengjing/27.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/34.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/7.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/22.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/24.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/28.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/41.jpg" alt=""></div>
+          <div class="marquee-item"><img src="fengjing/33.jpg" alt=""></div>
+		  <div class="marquee-item"><img src="fengjing/36.jpg" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== 页脚 ==================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p>© 2025 林家聪 · 个人简历网站</p>
+    <p>Practice・Explore・Network💙 · 支持电脑 / 平板 / 手机自适应</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   1. 页面切换（哈希路由）
+   ============================================================ */
+(function () {
+  const pages    = Array.from(document.querySelectorAll('.page'));
+  const links    = Array.from(document.querySelectorAll('.links a[data-page]'));
+  const navLinks = document.getElementById('navLinks');
+  const burger   = document.getElementById('burger');
+
+  function navigate(name) {
+    if (!document.getElementById(name)) name = 'home';
+    pages.forEach(p => p.classList.toggle('active', p.id === name));
+    links.forEach(a => a.classList.toggle('active', a.dataset.page === name));
+    navLinks.classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  links.forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = a.dataset.page;
+      if (location.hash.slice(1) === target) navigate(target);
+      else location.hash = target;
+    });
+  });
+
+  window.addEventListener('hashchange', () => navigate(location.hash.slice(1) || 'home'));
+  navigate(location.hash.slice(1) || 'home');
+
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+})();
+
+/* ============================================================
+   2. 轮播图
+   ============================================================ */
+(function () {
+  const carousel = document.getElementById('carousel');
+  if (!carousel) return;
+
+  const slides  = Array.from(carousel.querySelectorAll('.slide'));
+  const dotsBox = carousel.querySelector('.dots');
+  let index = 0, timer = null;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 张');
+    dot.addEventListener('click', () => go(i));
+    dotsBox.appendChild(dot);
+  });
+  const dots = Array.from(dotsBox.children);
+
+  function go(n) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    restart();
+  }
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => go(index + 1), 5000);
+  }
+
+  carousel.querySelector('.next').addEventListener('click', () => go(index + 1));
+  carousel.querySelector('.prev').addEventListener('click', () => go(index - 1));
+
+  restart();
+})();
+
+/* ============================================================
+   3. 滚动图片条：复制一份内容实现无缝循环
+   ============================================================ */
+document.querySelectorAll('.marquee-track').forEach(track => {
+  track.innerHTML += track.innerHTML;
+});
+
+/* ============================================================
+   4. 雇主注册：名片实时预览 + 提交
+   ============================================================ */
+(function () {
+  const form = document.getElementById('regForm');
+  if (!form) return;
+
+  const map = {
+    company: 'ncCompany',
+    hr:      'ncName',
+    title:   'ncTitle',
+    phone:   'ncPhone',
+    email:   'ncEmail',
+    job:     'ncJob',
+    note:    'ncNote'
+  };
+
+  const avatarEl = document.getElementById('ncAvatar');
+
+  Object.keys(map).forEach(name => {
+    const input = form.querySelector('[name="' + name + '"]');
+    const out   = document.getElementById(map[name]);
+    if (!input || !out) return;
+
+    input.addEventListener('input', () => {
+      const val = input.value.trim();
+      out.textContent = val || (name === 'hr' ? 'HR 姓名' : name === 'title' ? '职位' : '—');
+
+      if (name === 'hr') {
+        avatarEl.textContent = val ? val.slice(0, 2) : 'HR';
+      }
+    });
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    toast('✅ 名片已递交，我会尽快与您联系！');
+    form.reset();
+  });
+})();
+
+/* ============================================================
+   5. Toast 提示
+   ============================================================ */
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 420);
+  }, 2600);
+}
+</script>
+
+</body>
+</html>
